@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Road Eye | Smart Road Monitoring</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root{--bg:#0c1117;--panel:#131b24;--panel2:#101720;--line:#25313e;--text:#eef3f7;--muted:#92a1af;--green:#b8f36b;--green2:#8dd642}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;background-image:radial-gradient(ellipse at 78% 0%,rgba(132,190,77,.08),transparent 40%)}
+.nav{height:72px;border-bottom:1px solid #202a34;display:flex;align-items:center;justify-content:space-between;padding:0 max(calc((100vw - 1120px)/2),28px);background:rgba(12,17,23,.9)}.brand{font:700 18px 'Space Grotesk';letter-spacing:1px;color:var(--text);text-decoration:none}.brand-mark{display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;border-radius:8px;background:var(--green);color:#101710;margin-right:9px}.accent{color:var(--green)}.nav-links{display:flex;gap:28px}.nav-links a{color:#a7b3bf;text-decoration:none;font-size:13px}.nav-links a:hover{color:var(--green)}.status{font-size:10px;letter-spacing:1.3px;color:#b8c5ce;border:1px solid #304035;padding:8px 10px;border-radius:20px}.status i{display:inline-block;width:6px;height:6px;background:var(--green);border-radius:50%;margin-right:7px;box-shadow:0 0 8px #b8f36b70}
+.container{max-width:1120px;margin:auto;padding:0 24px}.hero{padding:66px 0 34px}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--green);font-weight:700}.eyebrow span{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin:0 7px 1px 0}.hero h1{font:600 clamp(36px,5vw,58px)/1.1 'Space Grotesk';letter-spacing:-2px;margin:18px 0 16px}.hero h1 span{color:var(--green)}.hero p{color:var(--muted);font-size:15px;margin:0}
+.workspace{display:grid;grid-template-columns:1fr 1fr;gap:18px}.upload-card,.result-card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:22px;min-height:390px}.card-heading{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:20px}.card-heading h2{font:600 18px 'Space Grotesk';margin:0 0 5px}.card-heading p{font-size:12px;color:var(--muted);margin:0}.step{font-size:9px;letter-spacing:1.1px;color:#8e9ca9;border:1px solid #2a3643;border-radius:5px;padding:6px 8px}
+.dropzone{height:235px;border:1px dashed #384553;border-radius:12px;background:#101720;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;transition:.2s}.dropzone:hover,.dropzone.dragover{border-color:var(--green);background:#151e25}.upload-icon{height:42px;width:42px;border-radius:12px;border:1px solid #33403a;color:var(--green);font-size:25px;display:grid;place-items:center;margin-bottom:12px}.dropzone h3{font-size:14px;margin:0 0 6px}.dropzone p{font-size:12px;color:var(--muted);margin:0 0 13px}.dropzone p span{color:var(--green);font-weight:600}.dropzone small{font-size:10px;color:#667482}.analyze-btn{width:100%;margin-top:16px;padding:13px 15px;border:0;border-radius:9px;background:var(--green);color:#11180d;font:700 13px 'DM Sans';display:flex;justify-content:space-between;cursor:pointer;transition:.2s}.analyze-btn:hover:not(:disabled){background:#c9ff85;transform:translateY(-1px)}.analyze-btn:disabled{opacity:.45;cursor:not-allowed}.privacy-note{font-size:10px;color:#768492;text-align:center;margin:12px 0 0}
+.empty-state{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;height:290px}.scan-art{height:96px;width:124px;border:1px solid #293743;border-radius:10px;background:linear-gradient(145deg,#17232a,#111820);position:relative;display:grid;place-items:center;margin-bottom:18px;overflow:hidden}.scan-art span{font:700 25px 'Space Grotesk';color:#435260}.scan-line{position:absolute;left:0;right:0;top:50%;height:1px;background:#b8f36b70;box-shadow:0 0 12px #b8f36b60}.scan-corners b{position:absolute;width:13px;height:13px;border-color:var(--green);border-style:solid}.scan-corners b:nth-child(1){top:9px;left:9px;border-width:1px 0 0 1px}.scan-corners b:nth-child(2){top:9px;right:9px;border-width:1px 1px 0 0}.scan-corners b:nth-child(3){bottom:9px;left:9px;border-width:0 0 1px 1px}.scan-corners b:nth-child(4){bottom:9px;right:9px;border-width:0 1px 1px 0}.empty-state h3{font-size:14px;margin:0 0 8px}.empty-state p{color:var(--muted);font-size:12px;line-height:1.6;margin:0}.result-content{padding-top:2px}.demo-label{font-size:9px;letter-spacing:1.2px;color:#e6b56c;margin-bottom:14px}.metric{display:flex;align-items:center;gap:12px;margin-bottom:14px}.metric strong{font:600 38px 'Space Grotesk';color:var(--green)}.metric span{font-size:12px;color:var(--muted);line-height:1.4}.result-preview{height:155px;border-radius:9px;overflow:hidden;position:relative;background:#17211c;margin-bottom:14px}.result-preview img{width:100%;height:100%;object-fit:cover;filter:brightness(.72)}.fake-box{position:absolute;border:2px solid var(--green);border-radius:3px}.box-one{left:14%;top:24%;width:30%;height:35%}.box-two{right:15%;bottom:15%;width:24%;height:30%}.box-tag{position:absolute;left:14%;top:calc(24% - 18px);background:var(--green);color:#111;font-size:8px;font-weight:700;padding:3px 5px}.result-row{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #26313c;font-size:11px;color:var(--muted)}.result-row strong{color:#d5dee6;font-weight:600}.result-row .found{color:var(--green)}.disclaimer{font-size:10px;color:#e0b66f;margin-top:12px}.preview-wrap{position:relative}.preview-wrap img{width:100%;height:235px;object-fit:contain;border-radius:12px;background:#101720;border:1px solid #2b3540}.remove{position:absolute;right:10px;top:10px;border:0;border-radius:50%;width:28px;height:28px;background:#121922d9;color:white;font-size:20px;cursor:pointer}.file-info{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:8px}
+.location-section{margin-top:18px;padding:14px;border:1px solid var(--line);border-radius:10px;background:#101720}
+.location-section h3{font:600 14px 'Space Grotesk';margin:0 0 10px;color:var(--text)}
+.location-section label{display:block;font-size:11px;color:var(--muted);margin-bottom:7px}
+.location-section textarea{width:100%;resize:vertical;min-height:76px;padding:11px;border:1px solid #334252;border-radius:8px;background:#0c1117;color:var(--text);font:12px 'DM Sans';outline:none}
+.location-section textarea:focus{border-color:var(--green)}
+.location-section textarea::placeholder{color:#667482}
+.location-section input{width:100%;padding:11px;border:1px solid #334252;border-radius:8px;background:#0c1117;color:var(--text);font:12px 'DM Sans';outline:none}
+.location-section input:focus{border-color:var(--green)}
+.location-section input::placeholder{color:#667482}
+.location-section .analyze-btn{margin-top:12px}
+#complaintMessage{line-height:1.5}
+
+.confidence-list{margin:4px 0 12px}
+.confidence-list p{font-size:11px;color:var(--muted)}
+.how-section{padding:65px 0 30px}.section-title>span{font-size:10px;color:var(--green);letter-spacing:2px}.section-title h2{font:600 26px 'Space Grotesk';margin:9px 0 23px}.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.steps-grid article{border:1px solid var(--line);background:#111820;padding:20px;border-radius:12px}.step-number{color:var(--green);font:600 12px 'Space Grotesk';margin-bottom:18px}.steps-grid h3{font:600 16px 'Space Grotesk';margin:0 0 8px}.steps-grid p{font-size:12px;line-height:1.6;color:var(--muted);margin:0}footer{display:flex;justify-content:space-between;gap:16px;padding:28px 0 32px;margin-top:25px;border-top:1px solid #202a34;font-size:10px;color:#758391;letter-spacing:.4px}footer>span:first-child{font:700 12px 'Space Grotesk';color:#e6edf4}
+@media(max-width:760px){.nav{padding:0 18px}.nav-links{display:none}.container{padding:0 16px}.hero{padding:48px 0 28px}.workspace{grid-template-columns:1fr}.upload-card,.result-card{min-height:auto}.empty-state{height:250px}.steps-grid{grid-template-columns:1fr}.how-section{padding-top:45px}footer{flex-direction:column}.hero h1{letter-spacing:-1.2px}}
+
+[hidden]{display:none !important;}
+
+.track-section{margin-top:26px;padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:15px}
+.track-section h2{font:600 20px 'Space Grotesk';margin:0 0 7px}
+.track-section>p{font-size:12px;color:var(--muted);margin:0 0 16px}
+.track-form{display:flex;gap:10px;flex-wrap:wrap}
+.track-form input{flex:1;min-width:220px;padding:12px;border:1px solid #334252;border-radius:8px;background:#0c1117;color:var(--text);font:13px 'DM Sans'}
+.track-form button{margin:0;width:auto;min-width:155px}
+.track-result{margin-top:16px;padding:16px;border:1px solid var(--line);border-radius:10px;background:#101720;font-size:12px;line-height:1.7}
+.track-result h3{font:600 16px 'Space Grotesk';margin:0 0 10px}
+.track-result p{margin:5px 0;color:var(--muted)}
+.track-status{display:inline-block;padding:5px 9px;border-radius:20px;background:#29313a;color:#eef3f7;font-weight:700}
+.track-result a{color:var(--green)}
+@media(max-width:600px){.track-form{flex-direction:column}.track-form button{width:100%}}
+  </style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand" href="#"><span class="brand-mark">◉</span> ROAD<span class="accent">EYE</span></a>
+    <div class="nav-links"><a href="#dashboard">Dashboard</a><a href="#how">How it works</a></div>
+    <span class="status"><i></i> SYSTEM ONLINE</span>
+  </nav>
+
+
+  <main id="dashboard" class="container">
+    <section class="hero">
+      <div class="eyebrow"><span></span> AI ROAD ANALYSIS PLATFORM</div>
+      <h1>Safer roads start<br />with <span>better detection.</span></h1>
+      <p>Upload a road image to scan for potholes and road surface damage.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="upload-card">
+        <div class="card-heading"><div><h2>Road scan</h2><p>Upload an image for analysis</p></div><span class="step">01 / INPUT</span></div>
+        <label class="dropzone" id="dropzone" for="imageInput">
+          <input type="file" id="imageInput" accept="image/*" hidden />
+          <div class="upload-icon">↑</div>
+          <h3>Drop your road image here</h3>
+          <p>or <span>browse files</span> from your device</p>
+          <small>JPG, PNG, WEBP · Max 10 MB</small>
+        </label>
+        <div class="preview-wrap" id="previewWrap" hidden>
+          <img id="previewImage" alt="Selected road image preview" />
+          <button id="removeImage" class="remove" title="Remove image">×</button>
+          <div class="file-info"><span id="fileName">image.jpg</span><span id="fileSize">0 MB</span></div>
+        </div>
+        <button class="analyze-btn" id="analyzeBtn" disabled>Analyze road image <span>→</span></button>
+        <div class="location-section">
+          <h3>📍 Pothole Location</h3>
+          <label for="potholeLocation">Enter the road location:</label>
+          <textarea id="potholeLocation" placeholder="Example: ITPL Main Road, Whitefield, Bengaluru, Karnataka" rows="3"></textarea>
+          <label for="locationLink" style="margin-top:12px">Google Maps location link (optional):</label>
+          <input id="locationLink" type="url" placeholder="Paste a Google Maps link here" />
+          <button class="analyze-btn" id="submitComplaintBtn" type="button" disabled>Submit complaint <span>→</span></button>
+          <p id="complaintMessage" class="privacy-note" aria-live="polite">Analyze an image before submitting your complaint.</p>
+        </div>
+        <p class="privacy-note">◇ Image preview stays in this demo page</p>
+      </div>
+
+      <div class="result-card" id="results">
+        <div class="card-heading"><div><h2>Detection results</h2><p>Analysis summary</p></div><span class="step">02 / OUTPUT</span></div>
+        <div class="empty-state" id="emptyState">
+          <div class="scan-art"><div class="scan-line"></div><div class="scan-corners"><b></b><b></b><b></b><b></b></div><span>AI</span></div>
+          <h3>Waiting for image</h3><p>Your scan results will appear here<br />after image analysis.</p>
+        </div>
+        <div class="result-content" id="resultContent" hidden>
+          
+          <div class="metric"><strong id="potholeCount">2</strong><span>Potential potholes<br />detected</span></div>
+          <div class="result-preview"><img id="resultImage" alt="YOLO annotated road image" /></div>
+          <div id="confidenceList" class="confidence-list"></div>
+          <div class="result-row"><span>Scan status</span><strong class="found">● AI Detection Complete</strong></div>
+          <div class="result-row"><span>Model confidence</span><strong>YOLO model active</strong></div>
+          <p class="disclaimer"></p>
+        </div>
+      </div>
+    </section>
+
+
+
+
+    <section class="track-section" id="trackComplaint">
+      <h2>Track your complaint</h2>
+      <p>Enter the complaint ID you received after submitting your pothole report.</p>
+      <form class="track-form" id="trackForm">
+        <input type="text" id="trackComplaintId" placeholder="Example: RE-A1B2C3D4" autocomplete="off" required />
+        <button class="analyze-btn" id="trackBtn" type="submit">Track complaint <span>→</span></button>
+      </form>
+      <div id="trackResult" class="track-result" role="status" aria-live="polite" hidden></div>
+    </section>
+
+    <section id="how" class="how-section">
+      <div class="section-title"><span>THE PROCESS</span><h2>From image to insight.</h2></div>
+      <div class="steps-grid">
+        <article><div class="step-number">01</div><h3>Upload</h3><p>Choose a road photo from your device to begin.</p></article>
+        <article><div class="step-number">02</div><h3>Analyze</h3><p>Our planned AI model will scan the image for road damage.</p></article>
+        <article><div class="step-number">03</div><h3>Review</h3><p>View highlighted damage and detection information.</p></article>
+      </div>
+    </section>
+    <footer><span>ROAD<span class="accent">EYE</span></span><span>Student project prototype · AI pothole detection</span></footer>
+  </main>
+  <script>
+const input = document.getElementById('imageInput');
+const dropzone = document.getElementById('dropzone');
+const previewWrap = document.getElementById('previewWrap');
+const previewImage = document.getElementById('previewImage');
+const fileName = document.getElementById('fileName');
+const fileSize = document.getElementById('fileSize');
+const analyzeBtn = document.getElementById('analyzeBtn');
+const removeBtn = document.getElementById('removeImage');
+const emptyState = document.getElementById('emptyState');
+const resultContent = document.getElementById('resultContent');
+const resultImage = document.getElementById('resultImage');
+let selectedFile = null;
+let detectionData = null;
+const submitComplaintBtn = document.getElementById('submitComplaintBtn');
+const complaintMessage = document.getElementById('complaintMessage');
+
+function loadImage(file) {
+  if (!file) return;
+  if (!file.type.startsWith('image/')) { alert('Please select an image file.'); return; }
+  if (file.size > 10 * 1024 * 1024) { alert('File is larger than 10 MB. Please choose a smaller image.'); return; }
+  selectedFile = file;
+  detectionData = null;
+  submitComplaintBtn.disabled = true;
+  complaintMessage.textContent = 'Analyze the image before submitting your complaint.';
+  const url = URL.createObjectURL(file);
+  previewImage.src = url;
+  resultImage.src = url;
+  fileName.textContent = file.name;
+  fileSize.textContent = (file.size / (1024 * 1024)).toFixed(2) + ' MB';
+  dropzone.hidden = true;
+  previewWrap.hidden = false;
+  analyzeBtn.disabled = false;
+  emptyState.hidden = false;
+  resultContent.hidden = true;
+}
+input.addEventListener('change', (e) => loadImage(e.target.files[0]));
+['dragenter','dragover'].forEach(type => dropzone.addEventListener(type, e => { e.preventDefault(); dropzone.classList.add('dragover'); }));
+['dragleave','drop'].forEach(type => dropzone.addEventListener(type, e => { e.preventDefault(); dropzone.classList.remove('dragover'); }));
+dropzone.addEventListener('drop', e => loadImage(e.dataTransfer.files[0]));
+removeBtn.addEventListener('click', () => {
+  selectedFile = null; detectionData = null; input.value = ''; previewImage.src = ''; resultImage.src = '';
+  submitComplaintBtn.disabled = true;
+  complaintMessage.textContent = 'Analyze an image before submitting your complaint.';
+  previewWrap.hidden = true; dropzone.hidden = false; analyzeBtn.disabled = true;
+  emptyState.hidden = false; resultContent.hidden = true;
+});
+
+analyzeBtn.addEventListener('click', async () => {
+    if (!selectedFile) return;
+
+    analyzeBtn.disabled = true;
+    analyzeBtn.textContent = 'Sending image...';
+
+    const formData = new FormData();
+    formData.append('image', selectedFile);
+
+    try {
+        const response = await fetch('/detect', {
+            method: 'POST',
+            body: formData
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || 'Upload failed');
+        }
+
+        emptyState.hidden = true;
+        resultContent.hidden = false;
+
+        resultImage.src = data.annotated_image;
+        document.getElementById('potholeCount').textContent = data.count;
+
+        const confidenceList = document.getElementById('confidenceList');
+        if (data.detections && data.detections.length > 0) {
+            confidenceList.innerHTML = data.detections.map((detection, index) => `
+                <div class="result-row">
+                    <span>Pothole ${index + 1} (${detection.class_name})</span>
+                    <strong class="found">${(detection.confidence * 100).toFixed(1)}%</strong>
+                </div>
+            `).join('');
+        } else {
+            confidenceList.innerHTML = '<p>No potholes detected.</p>';
+        }
+
+        detectionData = data;
+        submitComplaintBtn.disabled = false;
+        complaintMessage.textContent = 'AI analysis complete. Add the location and submit your complaint.';
+
+        analyzeBtn.textContent = 'Image received ✓';
+
+        
+
+    } catch (error) {
+        alert('Error: ' + error.message);
+        analyzeBtn.textContent = 'Try again →';
+    } finally {
+        analyzeBtn.disabled = false;
+    }
+});
+
+
+submitComplaintBtn.addEventListener('click', async () => {
+    const address = document.getElementById('potholeLocation').value.trim();
+    const locationLink = document.getElementById('locationLink').value.trim();
+
+    if (!selectedFile || !detectionData) {
+        alert('Please upload and analyze a road image first.');
+        return;
+    }
+    if (!address) {
+        alert('Please enter the pothole road location.');
+        document.getElementById('potholeLocation').focus();
+        return;
+    }
+    if (locationLink) {
+        try {
+            const parsedLink = new URL(locationLink);
+            if (!['http:', 'https:'].includes(parsedLink.protocol)) throw new Error('Invalid link');
+        } catch (error) {
+            alert('Please enter a valid Google Maps URL starting with https://');
+            document.getElementById('locationLink').focus();
+            return;
+        }
+    }
+
+    const formData = new FormData();
+    formData.append('image', selectedFile);
+    formData.append('address', address);
+    formData.append('location_link', locationLink);
+    formData.append('pothole_count', detectionData.count);
+    formData.append('detections', JSON.stringify(detectionData.detections || []));
+
+    submitComplaintBtn.disabled = true;
+    submitComplaintBtn.textContent = 'Submitting...';
+    complaintMessage.textContent = 'Saving your complaint...';
+
+    try {
+        const response = await fetch('/submit-complaint', { method: 'POST', body: formData });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'Could not submit complaint');
+        complaintMessage.textContent = `Complaint submitted successfully! Your complaint ID is ${result.complaint_id}. Keep this ID to track your complaint.`;
+        submitComplaintBtn.textContent = 'Complaint submitted ✓';
+    } catch (error) {
+        complaintMessage.textContent = 'Submission failed: ' + error.message;
+        submitComplaintBtn.disabled = false;
+        submitComplaintBtn.textContent = 'Submit complaint →';
+    }
+});
+
+
+
+const trackForm = document.getElementById('trackForm');
+const trackComplaintId = document.getElementById('trackComplaintId');
+const trackBtn = document.getElementById('trackBtn');
+const trackResult = document.getElementById('trackResult');
+
+trackForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const complaintId = trackComplaintId.value.trim();
+  if (!complaintId) return;
+
+  trackBtn.disabled = true;
+  trackBtn.textContent = 'Checking...';
+  trackResult.hidden = false;
+  trackResult.textContent = 'Looking up your complaint...';
+
+  try {
+    const response = await fetch(`/track-complaint?complaint_id=${encodeURIComponent(complaintId)}`);
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || 'Could not find complaint');
+
+    const complaint = data.complaint;
+    const safe = (value) => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+    const submitted = new Date(complaint.created_at).toLocaleString();
+    const mapLink = complaint.location_link
+      ? `<p>Map: <a href="${safe(complaint.location_link)}" target="_blank" rel="noopener noreferrer">Open location in Google Maps</a></p>`
+      : '';
+
+    trackResult.innerHTML = `
+      <h3>Complaint details</h3>
+      <p><strong>Complaint ID:</strong> ${safe(complaint.complaint_id)}</p>
+      <p><strong>Location:</strong> ${safe(complaint.address)}</p>
+      <p><strong>Potholes detected:</strong> ${safe(complaint.pothole_count)}</p>
+      <p><strong>Submitted:</strong> ${safe(submitted)}</p>
+      <p><strong>Current status:</strong> <span class="track-status">${safe(complaint.status)}</span></p>
+      ${mapLink}
+    `;
+  } catch (error) {
+    trackResult.textContent = error.message;
+  } finally {
+    trackBtn.disabled = false;
+    trackBtn.innerHTML = 'Track complaint <span>→</span>';
+  }
+});
+
+  </script>
+</body>
+</html>
