@@ -1,0 +1,26 @@
+
+# Python virtual environment
+roadeye_env/
+venv/
+.venv/
+
+# Python temporary files
+__pycache__/
+*.pyc
+
+# Secret credentials
+.env
+.env.*
+!.env.example
+
+# Private database
+roadeye.db
+*.db
+
+# Uploaded complaint images
+uploads/*
+!uploads/.gitkeep
+
+# System files
+.DS_Store
+Thumbs.db
